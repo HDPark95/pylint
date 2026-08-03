@@ -1,0 +1,3 @@
+Fix a crash when a function is called with dictionary unpacking whose key is not a constant, e.g. ``copy.copy(**{-1: 1})``.
+
+Closes #11222

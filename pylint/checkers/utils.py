@@ -757,7 +757,7 @@ def infer_kwarg_from_call(call_node: nodes.Call, keyword: str) -> nodes.Name | N
         inferred = safe_infer(arg.value)
         if isinstance(inferred, nodes.Dict):
             for item in inferred.items:
-                if item[0].value == keyword:
+                if isinstance(item[0], nodes.Const) and item[0].value == keyword:
                     return item[1]
 
     return None

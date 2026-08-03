@@ -35,3 +35,7 @@ copy.copy(x=os.environ)  # [shallow-copy-environ]
 copy.copy(**{"x": os.environ})  # [shallow-copy-environ]
 copy.copy(**{"y": os.environ})  # [unexpected-keyword-arg]
 copy.copy(y=os.environ)  # [no-value-for-parameter, unexpected-keyword-arg]
+
+# Regression test for https://github.com/pylint-dev/pylint/issues/11222:
+# a dict-unpack key that is not a Const (here ``-1``) must not crash.
+copy.copy(**{-1: 1})
